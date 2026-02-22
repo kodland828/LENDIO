@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание лендингов под ключ | Лендинги, которые приносят клиентов</title>
+    <meta name="description" content="Профессиональная разработка лендингов с гарантией результата. Создадим продающий лендинг под ключ за 5 дней без шаблонов.">
+    
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1F2937;
+            --accent: #FF6B00;
+            --bg-light: #F9FAFB;
+            --text-dark: #111827;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .testimonial {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-popular {
+            border: 3px solid var(--accent);
+        }
+        
+        .feature-check {
+            color: #10B981;
+            margin-right: 8px;
+        }
+        
+        .feature-cross {
+            color: #EF4444;
+            margin-right: 8px;
+        }
+        
+        .portfolio-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .pain-point {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .pain-point-icon {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+        }
+        
+        .process-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-step {
+            display: none;
+        }
+        
+        .quiz-step.active {
+            display: block;
+        }
+        
+        .quiz-option {
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--accent);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--accent);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid #E5E7EB;
+            padding: 20px 0;
+        }
+        
+        .accordion-title {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .accordion-content {
+            padding-top: 15px;
+            display: none;
+        }
+        
+        .accordion-content.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 50px 0;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white py-4 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                <span class="text-orange-500">Лендинг</span>Мастер
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#portfolio" class="text-gray-700 hover:text-orange-500">Портфолио</a></li>
+                    <li><a href="#process" class="text-gray-700 hover:text-orange-500">Процесс</a></li>
+                    <li><a href="#pricing" class="text-gray-700 hover:text-orange-500">Тарифы</a></li>
+                    <li><a href="#testimonials" class="text-gray-700 hover:text-orange-500">Отзывы</a></li>
+                </ul>
+            </nav>
+            <a href="#quiz" class="btn-primary hidden md:block">Получить расчёт</a>
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">99% лендингов мертвы. Наши приносят клиентов</h1>
+                    <p class="text-xl mb-8">Создадим продающий лендинг под ключ за 5 дней. Без шаблонов. С гарантией результата.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#quiz" class="btn-primary">Получить расчёт</a>
+                        <a href="#portfolio" class="btn-secondary">Посмотреть портфолио</a>
+                    </div>
+                    <div class="mt-8 flex items-center">
+                        <div class="bg-gray-700 px-4 py-2 rounded-lg mr-4">
+                            <span class="block text-2xl font-bold">50+</span>
+                            <span class="text-sm text-gray-300">проектов</span>
+                        </div>
+                        <div class="bg-gray-700 px-4 py-2 rounded-lg mr-4">
+                            <span class="block text-2xl font-bold">96%</span>
+                            <span class="text-sm text-gray-300">конверсия</span>
+                        </div>
+                        <div class="bg-gray-700 px-4 py-2 rounded-lg">
+                            <span class="block text-2xl font-bold">5</span>
+                            <span class="text-sm text-gray-300">дней на запуск</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                       <div class="w-full h-64 md:h-96 bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center relative">
+    <img src="/image/lend-ru.jpg" class="absolute w-full h-full object-cover opacity-30" alt="Превью видео">
+    <a href="https://disk.yandex.ru/i/tSYQwXU06MkGzA" target="_blank" 
+       class="z-10 bg-white text-gray-800 px-6 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition">
+        ▶ Смотреть видео
+    </a>
+</div>
+                        <div class="absolute -bottom-5 -right-5 bg-white p-3 rounded-lg shadow-lg">
+                            <div class="flex items-center space-x-2">
+                                <img src="image/andrej.png" width="13%" class="rounded-full" alt="Founder">
+                                <div>
+                                    <p class="text-xs text-gray-500">Основатель</p>
+                                    <p class="text-sm font-medium text-gray-800">Алексей Петров</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section id="pain-points" class="section bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Звучит знакомо?</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Эти проблемы знакомы каждому, кто заказывал или планирует заказать лендинг</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="pain-point">
+                    <i class="fas fa-exclamation-triangle pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Лендинг есть, а заявок нет</h3>
+                    <p>Вы уже потратили деньги и время на создание сайта, но он не приносит клиентов и не окупается</p>
+                </div>
+                
+                <div class="pain-point">
+                    <i class="fas fa-ghost pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Фрилансер пропал</h3>
+                    <p>Специалист взял предоплату, сделал половину работы и пропал, а вы остались с недоделанным сайтом</p>
+                </div>
+                
+                <div class="pain-point">
+                    <i class="fas fa-copy pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Шаблонное решение</h3>
+                    <p>Вместо индивидуального подхода вы получили типовой шаблон, который ничем не выделяется среди конкурентов</p>
+                </div>
+                
+                <div class="pain-point">
+                    <i class="fas fa-hourglass-half pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Бесконечные правки</h3>
+                    <p>Проект затягивается на месяцы из-за постоянных доработок, сроки постоянно срываются</p>
+                </div>
+                
+                <div class="pain-point">
+                    <i class="fas fa-bomb pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Страх потратить деньги впустую</h3>
+                    <p>Опасения, что вложения в разработку лендинга не принесут ожидаемого результата</p>
+                </div>
+                
+                <div class="pain-point">
+                    <i class="fas fa-wrench pain-point-icon"></i>
+                    <h3 class="text-xl font-bold mb-2">Технические проблемы</h3>
+                    <p>Сайт работает нестабильно, медленно грузится или неправильно отображается на мобильных устройствах</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <h3 class="text-2xl font-bold mb-4">Мы решаем все эти проблемы комплексно</h3>
+                <p class="text-lg text-gray-600 mb-6">Потому что создаем не просто сайт, а <span class="font-bold text-orange-500">маркетинговый инструмент для привлечения клиентов</span></p>
+                <a href="#quiz" class="btn-primary">Узнать стоимость для вашего проекта</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz / Calculator -->
+    <section id="quiz" class="section bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Рассчитайте стоимость лендинга для вашего бизнеса</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Ответьте на 4 вопроса и получите структуру и расчёт стоимости будущего лендинга</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-progress mb-8">
+                    <div class="flex justify-between mb-2">
+                        <span id="quiz-step-label">Шаг 1 из 4</span>
+                        <span id="quiz-percentage">25%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-orange-500 h-2.5 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+                
+                <div class="quiz-step active" data-step="1">
+                    <h3 class="text-xl font-bold mb-4">В какой нише работает ваш бизнес?</h3>
+                    <div class="quiz-option">
+                        <p class="font-medium">Онлайн-образование (курсы, тренинги, школы)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Услуги для бизнеса (B2B)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Товары и услуги для потребителей (B2C)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Другое (укажем в следующем шаге)</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" data-step="2">
+                    <h3 class="text-xl font-bold mb-4">Какова основная цель вашего лендинга?</h3>
+                    <div class="quiz-option">
+                        <p class="font-medium">Продажи товаров или услуг</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Сбор заявок и лидов</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Запись на консультацию</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Продвижение мероприятия</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" data-step="3">
+                    <h3 class="text-xl font-bold mb-4">Нужна ли интеграция с CRM и системами аналитики?</h3>
+                    <div class="quiz-option">
+                        <p class="font-medium">Да, с CRM (AmoCRM, Bitrix24 и т.д.)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Да, с системами аналитики (GA4, Яндекс.Метрика)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Нужны обе интеграции</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Интеграции не требуются</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" data-step="4">
+                    <h3 class="text-xl font-bold mb-4">Какие сроки для вас комфортны?</h3>
+                    <div class="quiz-option">
+                        <p class="font-medium">Срочно (3-5 дней)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Стандартно (7-10 дней)</p>
+                    </div>
+                    <div class="quiz-option">
+                        <p class="font-medium">Не срочно (14+ дней)</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" data-step="5">
+                    <h3 class="text-xl font-bold mb-4">Получите расчёт стоимости и структуру лендинга на почту</h3>
+                    <p class="mb-6 text-gray-600">Оставьте контактные данные, и мы вышлем вам персональное предложение с примерной структурой лендинга и расчетом стоимости</p>
+                    
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+                                Имя
+                            </label>
+                            <input class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="name" type="text" placeholder="Ваше имя">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="phone">
+                                Телефон
+                            </label>
+                            <input class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="phone" type="tel" placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">
+                                Email
+                            </label>
+                            <input class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="email" type="email" placeholder="your@email.com">
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <input id="privacy-policy" type="checkbox" class="w-4 h-4 text-orange-500 bg-gray-100 border-gray-300 rounded focus:ring-orange-500">
+                            <label for="privacy-policy" class="ml-2 text-sm text-gray-600">Соглашаюсь с политикой конфиденциальности</label>
+                        </div>
+                        <button class="btn-primary w-full" type="button">Получить расчёт и структуру</button>
+                    </form>
+                </div>
+                
+                <div class="flex justify-between mt-6">
+                    <button id="quiz-prev" class="btn-secondary opacity-50 pointer-events-none">Назад</button>
+                    <button id="quiz-next" class="btn-primary">Далее</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Наши работы, которые приносят результат</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Все проекты разрабатывались индивидуально с учетом специфики бизнеса и целевой аудитории</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="portfolio-item">
+                    <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+                        <img src="/image/len-dost-edi.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-2">Франшиза доставки еды</h3>
+                        <p class="text-gray-600 mb-3">Разработка лендинга для продажи франшизы с интерактивным калькулятором окупаемости</p>
+                        <div class="flex items-center text-green-600">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span class="font-bold">+250% заявок за 1 месяц</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                   <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+                        <img src="/image/lend-kurs-finans.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-2">Онлайн-курс по финансам</h3>
+                        <p class="text-gray-600 mb-3">Лендинг для продажи образовательного курса с квизом для выявления потребностей</p>
+                        <div class="flex items-center text-green-600">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span class="font-bold">Конверсия выросла в 3 раза</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!--правильный блок-->
+              <div class="portfolio-item">
+    <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+        <img src="/image/lending-urist.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+    </div>
+    <div class="p-6 bg-white">
+        <h3 class="text-xl font-bold mb-2">Юридические услуги</h3>
+        <p class="text-gray-600 mb-3">Лендинг для юридической компании с фокусом на сбор заявок на консультации</p>
+        <div class="flex items-center text-green-600">
+            <i class="fas fa-chart-line mr-2"></i>
+            <span class="font-bold">Снижение стоимости лида на 40%</span>
+        </div>
+    </div>
+</div>
+                
+                <div class="portfolio-item">
+                    <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+                        <img src="/image/lend-stroy.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-2">Строительная компания</h3>
+                        <p class="text-gray-600 mb-3">Лендинг для продажи услуг по строительству домов с виртуальным туром</p>
+                        <div class="flex items-center text-green-600">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span class="font-bold">+180% конверсии с рекламы</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+                        <img src="/image/lend-kosmetolog.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-2"><a href="https://lendio.ru/portfolio/site1.html">Клиника</a> эстетической медицины</h3>
+                        <p class="text-gray-600 mb-3">Лендинг для продвижения услуг косметологии с онлайн-записью</p>
+                        <div class="flex items-center text-green-600">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span class="font-bold">+65% записей на процедуры</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                   <div class="bg-gray-200 h-52 flex items-center justify-center overflow-hidden">
+                        <img src="/image/lend-it.jpg" alt="Скриншот проекта" class="h-full w-auto object-contain" />
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-2">IT-сервис для бизнеса</h3>
+                        <p class="text-gray-600 mb-3">Лендинг для B2B услуг по автоматизации бизнес-процессов</p>
+                        <div class="flex items-center text-green-600">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span class="font-bold">+12 клиентов за первый месяц</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#quiz" class="btn-primary">Хочу такой же результат</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Как мы создаем лендинг, который продаёт</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">7 проверенных шагов от анализа до запуска проекта</p>
+            
+            <div class="process-step">
+                <div class="process-number">1</div>
+                <h3 class="text-xl font-bold mb-2">Детальный бриф и аудит ниши</h3>
+                <p class="text-gray-600 mb-2">Погружаемся в ваш бизнес и анализируем конкурентов, чтобы найти уникальные преимущества и точки роста.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Анализ конкурентов и позиционирование, которое выделит вас на рынке.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">2</div>
+                <h3 class="text-xl font-bold mb-2">Разработка маркетинговой структуры</h3>
+                <p class="text-gray-600 mb-2">Создаем эффективную структуру лендинга, ориентированную на вашу целевую аудиторию и бизнес-задачи.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Маркетинговую структуру лендинга с продающими блоками, учитывающими психологию вашей ЦА.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">3</div>
+                <h3 class="text-xl font-bold mb-2">Создание прототипа</h3>
+                <p class="text-gray-600 mb-2">Разрабатываем интерактивный прототип лендинга, который демонстрирует расположение всех элементов.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Прототип за 48 часов с возможностью внести корректировки до начала дизайна.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">4</div>
+                <h3 class="text-xl font-bold mb-2">Уникальный дизайн</h3>
+                <p class="text-gray-600 mb-2">Создаем индивидуальный дизайн, который соответствует вашему бренду и выделяет вас среди конкурентов.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Современный адаптивный дизайн, который хорошо выглядит на всех устройствах.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">5</div>
+                <h3 class="text-xl font-bold mb-2">Адаптивная верстка</h3>
+                <p class="text-gray-600 mb-2">Выполняем техническую реализацию лендинга с адаптацией под все устройства и браузеры.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Быстрый, технически оптимизированный сайт с высоким показателем Google PageSpeed.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">6</div>
+                <h3 class="text-xl font-bold mb-2">Настройка аналитики и CRM</h3>
+                <p class="text-gray-600 mb-2">Интегрируем системы аналитики и CRM для отслеживания эффективности и автоматизации процессов.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Полностью настроенную воронку от посещения до заявки с интеграцией в вашу CRM.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-number">7</div>
+                <h3 class="text-xl font-bold mb-2">Запуск и поддержка</h3>
+                <p class="text-gray-600 mb-2">Выполняем запуск проекта и обеспечиваем техническую поддержку для оптимальной работы.</p>
+                <p class="text-gray-600"><strong>Что вы получаете:</strong> Работающий лендинг с гарантией и поддержкой на 30 дней после запуска.</p>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <h3 class="text-2xl font-bold mb-4">Запустим ваш лендинг за 5-10 дней</h3>
+                <p class="text-lg text-gray-600 mb-6">От первой консультации до готового сайта, который приносит клиентов</p>
+                <a href="#quiz" class="btn-primary">Получить расчёт стоимости</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Offers -->
+    <section id="pricing" class="section bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Тарифы на создание лендингов</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Выберите решение, которое подходит вашему бизнесу</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="pricing-card">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Экспресс</h3>
+                        <p class="text-gray-600">Быстрый запуск для простых задач</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-4xl font-bold">39 900 ₽</p>
+                        <p class="text-gray-500">разовая оплата</p>
+                    </div>
+                    
+                    <ul class="mb-8 flex-grow">
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>До 5 продающих блоков</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Адаптивная верстка (ПК, планшет, мобильный)</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Базовая SEO-оптимизация</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Форма захвата с отправкой в Telegram</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Срок разработки: 5 дней</span>
+                        </li>
+                        <li class="mb-3 flex items-start text-gray-400">
+                            <i class="fas fa-times feature-cross mt-1"></i>
+                            <span>Интеграция с CRM</span>
+                        </li>
+                        <li class="mb-3 flex items-start text-gray-400">
+                            <i class="fas fa-times feature-cross mt-1"></i>
+                            <span>A/B тестирование</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#quiz" class="btn-secondary w-full text-center">Выбрать тариф</a>
+                </div>
+                
+                <div class="pricing-card pricing-popular">
+                    <div class="bg-orange-500 text-white text-center py-2 px-4 rounded-full text-sm font-bold absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        Популярный выбор
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Стандарт</h3>
+                        <p class="text-gray-600">Оптимальное решение для большинства задач</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-4xl font-bold">69 900 ₽</p>
+                        <p class="text-gray-500">разовая оплата</p>
+                    </div>
+                    
+                    <ul class="mb-8 flex-grow">
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>До 10 продающих блоков</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Адаптивная верстка (ПК, планшет, мобильный)</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Полная SEO-оптимизация</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Интеграция с CRM (AmoCRM, Bitrix24)</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Настройка Google Analytics и Яндекс.Метрики</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Квиз или калькулятор</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Срок разработки: 7-10 дней</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#quiz" class="btn-primary w-full text-center">Выбрать тариф</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Маркетинговый</h3>
+                        <p class="text-gray-600">Комплексное решение для высоких результатов</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-4xl font-bold">99 900 ₽</p>
+                        <p class="text-gray-500">разовая оплата</p>
+                    </div>
+                    
+                    <ul class="mb-8 flex-grow">
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>До 15 продающих блоков</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Адаптивная верстка премиум-класса</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Полная SEO-оптимизация</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Интеграция с любой CRM</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Расширенная аналитика с настройкой целей</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>A/B тестирование ключевых элементов</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Настройка рекламных кампаний</span>
+                        </li>
+                        <li class="mb-3 flex items-start">
+                            <i class="fas fa-check feature-check mt-1"></i>
+                            <span>Срок разработки: 14 дней</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#quiz" class="btn-secondary w-full text-center">Выбрать тариф</a>
+                </div>
+            </div>
+            
+            <div class="mt-12 p-8 bg-white rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-4 text-center">Наши гарантии</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-orange-500 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Гарантия результата</h4>
+                        <p class="text-gray-600">Если лендинг не принесет результата, мы бесплатно переделаем его под ваши требования</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calendar-check text-orange-500 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Соблюдение сроков</h4>
+                        <p class="text-gray-600">Фиксируем сроки в договоре. За каждый день просрочки — скидка 5% от стоимости</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-orange-500 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Оплата частями</h4>
+                        <p class="text-gray-600">Разбиваем оплату на этапы. Первый платеж — только после утверждения прототипа</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Отзывы наших клиентов</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Что говорят предприниматели, которые уже работают с нами</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="testimonial">
+    <div class="flex items-center mb-4">
+        <img src="/image/otzivi-1.jpg" 
+             alt="Александр Иванов" 
+             class="w-16 h-16 rounded-full mr-4 object-cover">
+        <div>
+            <h4 class="text-lg font-bold">Александр Иванов</h4>
+            <p class="text-gray-600">Основатель онлайн-школы программирования</p>
+        </div>
+    </div>
+    <div class="mb-3">
+        <div class="flex text-yellow-400 mb-2">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-700">«До обращения в ЛендингМастер мы потратили бюджет на 2 лендинга, которые не дали результата. Команда разработала для нас страницу, которая с первых дней начала приносить заявки. Конверсия выросла с 1.5% до 4.8%. Рекомендую!»</p>
+    </div>
+    <div class="bg-gray-100 p-3 rounded-lg">
+        <p class="text-gray-700 font-medium">Результат: <span class="text-green-500">+320% рост конверсии за 1 месяц</span></p>
+    </div>
+</div>
+         
+
+<div class="testimonial">
+    <div class="flex items-center mb-4">
+        <img src="/image/otziv-2.jpg" 
+             alt="Александр Иванов" 
+             class="w-16 h-16 rounded-full mr-4 object-cover">
+        <div>
+                <h4 class="text-lg font-bold">Елена Петрова</h4>
+                            <p class="text-gray-600">Владелица салона красоты</p>
+        </div>
+    </div>
+    <div class="mb-3">
+        <div class="flex text-yellow-400 mb-2">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+       <p class="text-gray-700">«Я скептически относилась к созданию лендинга, но решила попробовать. Команда ЛендингМастер не только создала прекрасный сайт, но и помогла с настройкой рекламы. Теперь у нас стабильный поток новых клиентов, и мы даже расширяем штат мастеров.»</p>
+    </div>
+    <div class="bg-gray-100 p-3 rounded-lg">
+       <p class="text-gray-700 font-medium">Результат: <span class="text-green-500">+45 новых клиентов ежемесячно</span></p>
+    </div>
+</div>
+
+
+
+<div class="testimonial">
+    <div class="flex items-center mb-4">
+        <img src="/image/otziv-3.jpg" 
+             alt="Александр Иванов" 
+             class="w-16 h-16 rounded-full mr-4 object-cover">
+        <div>
+                <h4 class="text-lg font-bold">Дмитрий Сорокин</h4>
+                            <p class="text-gray-600">Директор компании по ремонту квартир</p>
+        </div>
+    </div>
+    <div class="mb-3">
+        <div class="flex text-yellow-400 mb-2">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-700">«Мы заказывали лендинг в другой компании, потратили деньги и время, но сайт не привлекал клиентов. ЛендингМастер полностью переделал структуру и дизайн. Теперь мы получаем до 30 заявок в неделю при том же рекламном бюджете.»</p>
+    </div>
+    <div class="bg-gray-100 p-3 rounded-lg">
+         <p class="text-gray-700 font-medium">Результат: <span class="text-green-500">Снижение стоимости заявки на 65%</span></p>
+    </div>
+</div>
+
+
+
+<div class="testimonial">
+    <div class="flex items-center mb-4">
+        <img src="/image/otziv-4.jpg" 
+             alt="Александр Иванов" 
+             class="w-16 h-16 rounded-full mr-4 object-cover">
+        <div>
+                   <h4 class="text-lg font-bold">Ольга Смирнова</h4>
+                            <p class="text-gray-600">Маркетолог IT-компании</p>
+        </div>
+    </div>
+    <div class="mb-3">
+        <div class="flex text-yellow-400 mb-2">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+      <p class="text-gray-700">«Как маркетолог, я предъявляю высокие требования к подрядчикам. ЛендингМастер превзошел ожидания — команда глубоко изучила нашу сферу, предложила эффективную структуру и создала лендинг, который действительно конвертирует посетителей в лиды.»</p>
+    </div>
+    <div class="bg-gray-100 p-3 rounded-lg">
+        <p class="text-gray-700 font-medium">Результат: <span class="text-green-500">Рост конверсии с 2.1% до 6.8%</span></p>
+    </div>
+</div>
+
+              
+               
+            </div>
+            
+            <div class="mt-12 p-8 bg-gray-100 rounded-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">Видеоотзывы клиентов</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-3 rounded-lg shadow-md">
+                        <div class="bg-gray-200 h-52 flex items-center justify-center mb-4">
+                            <i class="fas fa-play-circle text-gray-400 text-4xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold">Максим Волков</h4>
+                        <p class="text-gray-600">Владелец интернет-магазина</p>
+                    </div>
+                    
+                    <div class="bg-white p-3 rounded-lg shadow-md">
+                        <div class="bg-gray-200 h-52 flex items-center justify-center mb-4">
+                            <i class="fas fa-play-circle text-gray-400 text-4xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold">Анна Котова</h4>
+                        <p class="text-gray-600">Основатель онлайн-школы иностранных языков</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repeat CTA -->
+    <section id="repeat-cta" class="section bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Готовы создать лендинг, который приносит клиентов?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Получите бесплатную консультацию и расчёт стоимости вашего проекта. Мы поможем создать лендинг, который станет вашим лучшим продавцом 24/7.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#quiz" class="btn-primary">Получить расчёт стоимости</a>
+                <a href="#" class="btn-secondary">Бесплатная консультация</a>
+            </div>
+            <p class="mt-6 text-gray-400">Уже более 50 компаний доверили нам создание своих лендингов и получают стабильный поток клиентов</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-2 text-center">Часто задаваемые вопросы</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center">Ответы на популярные вопросы о создании лендингов</p>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Можно ли сделать лендинг дешевле?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Да, можно найти исполнителей, которые сделают лендинг за 10-15 тысяч рублей. Однако такие решения обычно представляют собой шаблонные сайты без маркетинговой проработки структуры и без ориентации на результат. В долгосрочной перспективе такая "экономия" обходится дороже, так как сайт не приносит заявок и приходится переделывать его с нуля. Мы создаем не просто сайт, а маркетинговый инструмент, который окупает себя в первые месяцы работы.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>На какой платформе вы делаете лендинги?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Мы работаем с разными платформами в зависимости от задач проекта: Tilda, WordPress, Webflow или чистый код. Выбор платформы определяется после анализа ваших потребностей, технических требований и маркетинговых задач. Для большинства проектов мы рекомендуем Tilda как баланс между функциональностью, скоростью разработки и возможностью дальнейшего управления сайтом без технических навыков.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Что если мне не понравится дизайн?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Перед созданием дизайна мы согласовываем с вами прототип и референсы, чтобы понимать ваши предпочтения. Если по каким-то причинам итоговый дизайн вас не устроит, мы бесплатно внесем правки или полностью переработаем его. Наша цель — создать лендинг, который вам нравится и одновременно эффективно выполняет маркетинговые задачи.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Сколько времени займет создание лендинга?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Стандартный срок разработки лендинга — от 5 до 14 дней в зависимости от сложности проекта и выбранного тарифа. Прототип вы получите уже через 2 рабочих дня после брифа. Если у вас горящие сроки, мы можем работать в ускоренном режиме за дополнительную плату. Все сроки фиксируются в договоре, и мы гарантируем их соблюдение.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Кто пишет тексты для лендинга?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">В наших тарифах "Стандарт" и "Маркетинговый" написание текстов включено в стоимость. Над ними работает профессиональный копирайтер, специализирующийся на продающих текстах. Он изучает вашу нишу, анализирует конкурентов и создает тексты, которые отражают ваши преимущества и мотивируют посетителей к действию. В тарифе "Экспресс" написание текстов оплачивается отдельно или вы можете предоставить их самостоятельно.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Как происходит оплата?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Оплата разбивается на этапы: первый платеж (30%) — после утверждения прототипа, второй (40%) — после утверждения дизайна, финальный (30%) — после сдачи проекта. Такая схема позволяет вам контролировать процесс и платить только за реально выполненную работу. Мы работаем как с физическими, так и с юридическими лицами, предоставляем все необходимые документы.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-title">
+                        <h3>Что такое гарантия результата и как она работает?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-gray-600">Мы гарантируем, что созданный нами лендинг будет конвертировать посетителей в заявки при условии правильной настройки рекламы и наличия предложения, интересного для вашей целевой аудитории. Если конверсия не соответствует ожиданиям, мы бесплатно проанализируем причины и внесем необходимые изменения в структуру и дизайн лендинга. Гарантия действует в течение 60 дней после запуска проекта.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="text-orange-500">Лендинг</span>Мастер
+                    </h3>
+                    <p class="text-gray-400 mb-4">Профессиональное создание лендингов, которые приносят клиентов</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-vk text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Создание лендингов</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Редизайн лендингов</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Аудит конверсии</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Настройка рекламы</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">CRM интеграция</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Информация</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white">Портфолио</a></li>
+                        <li><a href="#process" class="text-gray-400 hover:text-white">Процесс работы</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white">Тарифы</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white">Отзывы</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Контакты</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-orange-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">info@landing-master.ru</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone text-orange-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">+7 (800) 555-35-35</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-orange-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">г. Москва, ул. Примерная, д. 123, офис 456</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>© 2023 ЛендингМастер. Все права защищены.</p>
+                <div class="mt-4 flex justify-center space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-gray-400">Политика конфиденциальности</a>
+                    <a href="#" class="text-gray-500 hover:text-gray-400">Договор-оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple quiz navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizSteps = document.querySelectorAll('.quiz-step');
+            const quizNext = document.getElementById('quiz-next');
+            const quizPrev = document.getElementById('quiz-prev');
+            const quizStepLabel = document.getElementById('quiz-step-label');
+            const quizPercentage = document.getElementById('quiz-percentage');
+            const progressBar = document.querySelector('.quiz-progress .bg-orange-500');
+            
+            let currentStep = 1;
+            const totalSteps = quizSteps.length;
+            
+            function updateQuiz() {
+                quizSteps.forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                document.querySelector(`.quiz-step[data-step="${currentStep}"]`).classList.add('active');
+                
+                // Update progress
+                const progress = Math.round((currentStep / totalSteps) * 100);
+                quizStepLabel.textContent = `Шаг ${currentStep} из ${totalSteps}`;
+                quizPercentage.textContent = `${progress}%`;
+                progressBar.style.width = `${progress}%`;
+                
+                // Update buttons
+                if (currentStep === 1) {
+                    quizPrev.classList.add('opacity-50', 'pointer-events-none');
+                } else {
+                    quizPrev.classList.remove('opacity-50', 'pointer-events-none');
+                }
+                
+                if (currentStep === totalSteps) {
+                    quizNext.textContent = 'Отправить';
+                } else {
+                    quizNext.textContent = 'Далее';
+                }
+            }
+            
+            quizNext.addEventListener('click', function() {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateQuiz();
+                } else {
+                    // Handle submission
+                    alert('Спасибо за заполнение квиза! Мы свяжемся с вами в ближайшее время.');
+                }
+            });
+            
+            quizPrev.addEventListener('click', function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateQuiz();
+                }
+            });
+            
+            // Make quiz options selectable
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.parentNode;
+                    const options = parent.querySelectorAll('.quiz-option');
+                    
+                    options.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Handle accordion
+            const accordionTitles = document.querySelectorAll('.accordion-title');
+            accordionTitles.forEach(title => {
+                title.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('active');
+                    
+                    const icon = this.querySelector('i');
+                    if (content.classList.contains('active')) {
+                        icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+                    } else {
+                        icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
